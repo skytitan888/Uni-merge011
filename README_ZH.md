@@ -21,7 +21,8 @@
 <p>
   <a href="https://www.inclusion-ai.org/Uni-merge/"><img src="https://img.shields.io/badge/Project%20Page-Live%20Hub-0d9488?style=flat-square&logo=googlechrome&logoColor=white" alt="项目主页"></a>
   <a href="#methods"><img src="https://img.shields.io/badge/Merge%20Toolkit-17%20Baselines-4f46e5?style=flat-square&logo=pytorch&logoColor=white" alt="Merge Toolkit · 17 Baselines"></a>
-  <a href="https://arxiv.org/abs/2612.38977"><img src="https://img.shields.io/badge/Paper-arXiv%3A2612.38977-b91c1c?style=flat-square&logo=arxiv&logoColor=white" alt="CalibFlow 技术报告 · arXiv:2612.38977"></a>
+  <a href="https://arxiv.org/abs/2612.38977"><img src="https://img.shields.io/badge/CalibFlow-arXiv%3A2612.38977-b91c1c?style=flat-square&logo=arxiv&logoColor=white" alt="CalibFlow 技术报告 · arXiv:2612.38977"></a>
+  <a href="https://arxiv.org/abs/2612.44671"><img src="https://img.shields.io/badge/ModuleFit-arXiv%3A2612.44671-b91c1c?style=flat-square&logo=arxiv&logoColor=white" alt="ModuleFit 技术报告 · arXiv:2612.44671"></a>
   <a href="https://huggingface.co/inclusionAI/MergeBench-VL"><img src="https://img.shields.io/badge/Benchmark-MergeBench--VL-0f766e?style=flat-square&logo=huggingface&logoColor=white" alt="融合基准 · MergeBench-VL"></a>
   <a href="https://huggingface.co/collections/inclusionAI/uni-merge"><img src="https://img.shields.io/badge/HuggingFace-9%20Models%20(%2BGGUF)-fbbf24?style=flat-square&logo=huggingface&logoColor=111827" alt="HuggingFace 模型合集"></a>
   <a href="#agent-auto-merge"><img src="https://img.shields.io/badge/Agent-Auto--Merge%20Skill-0ea5e9?style=flat-square" alt="Agent 一键融合技能"></a>
@@ -49,7 +50,7 @@
 
 ### `2026-12`
 - **📦 Models（融合模型）** — 发布 **[Uni-Merge-Qwen4-35B-A3B-General-10in1](#qwen4-moe-10in1)**（首个 **256 专家稀疏 MoE 全参 + LoRA 混合融合**十合一 VLM，100% Apache-2.0：`All-19` `75.13→77.64` **+2.51**、`SecEval` **+17.40**、`C-Eval` **+16.27**、`CTI-MCQ` **+11.40**、`IFEval` **+5.36**、`MATH-500` **+3.40**、`HumanEval+` **+3.05**、`LiveCodeBench` **+2.86**、`BFCL-MT` **+2.63**、`BFCL-v3` **+2.02**、`TVGBench-Halo` **+1.59**），并在**全部 9 个已发布模型**（**Qwen4-35B-A3B** 与 **Qwen3.5-0.8B/2B/4B/9B**）同仓 `gguf/` 子目录内置官方 **`imatrix` + 敏感层保护 GGUF**（`Q8_0` + `Q4_K_M` + 无损 `mmproj-F16`）；同期发布 **[Domain-Mix 16-in-1](#domain-mix-16in1)**（`0.8B/2B/4B/9B`，9B `MATH-500` `51.2→81.0` **+29.8**、`GSM8K` `69.8→95.4` **+25.6**、`EmbSpatial` `70.4→81.6` **+11.2**；**0.8B** `MMLU` `3.9→52.8` **+49.0**）与 **[General-10in1](#general-10in1)**（`0.8B/2B/4B/9B`，9B `MATH-500` `51.2→87.4` **+36.2**、`LiveCodeBench` `26.9→48.6` **+21.7**；2B `GSM8K` `20.7→79.8` **+59.1**）。([🤗 HF 合集](https://huggingface.co/collections/inclusionAI/uni-merge))
-- **🔬 Methods（自研算法）** — 开源自研旗舰 **[CalibFlow](#methods)**（通用锚点 `λ_gen` + 两轮平滑 IRLS，现已原生适配 **Sparse-MoE 架构**：支持 Base-Anchored Zero-Init、相对范数信任域、3D 融合专家切片校准与 Router/PLE/视觉层保护，详见 [MoE 架构适配](#moe-support)）、轻量单轮 **[CADS-Flow](#methods)**（仅需专家校准数据的双子空间谱流）与 **[ModuleFit](#methods)**（分层模块激活拟合，赋能 Domain-Mix 2B 与 0.8B）。（[CalibFlow 技术报告 · arXiv:2612.38977](https://arxiv.org/abs/2612.38977) · [PDF](https://arxiv.org/pdf/2612.38977) · ModuleFit 论文即将公开）
+- **🔬 Methods（自研算法）** — 开源自研旗舰 **[CalibFlow](#methods)**（通用锚点 `λ_gen` + 两轮平滑 IRLS，现已原生适配 **Sparse-MoE 架构**：支持 Base-Anchored Zero-Init、相对范数信任域、3D 融合专家切片校准与 Router/PLE/视觉层保护，详见 [MoE 架构适配](#moe-support)）、轻量单轮 **[CADS-Flow](#methods)**（仅需专家校准数据的双子空间谱流）与 **[ModuleFit](#methods)**（分层模块激活拟合，赋能 Domain-Mix 2B 与 0.8B）。（[CalibFlow · arXiv:2612.38977](https://arxiv.org/abs/2612.38977) · [PDF](https://arxiv.org/pdf/2612.38977) | [ModuleFit · arXiv:2612.44671](https://arxiv.org/abs/2612.44671) · [PDF](https://arxiv.org/pdf/2612.44671)）
 - **🧰 Toolkit & Agent（工具箱）** — 升级 **Uni-merge 工具箱**（**17 种基线**，新增 **6 大 Qwen 稀疏 MoE 家族**适配、零拷贝全参 + LoRA 混合融合与无损 SparseDelta 流式加载，详见 [MoE 架构适配](#moe-support)）与 **[Auto-Merge Agent](#agent-auto-merge)**（[`SKILL.md`](skills/unimerge-auto-merge/SKILL.md) + 9 大领域无答案校准集自动构建）。
 - **🧪 融合基准** — 开源 **[MergeBench-VL](https://huggingface.co/inclusionAI/MergeBench-VL)**（Apache-2.0）：面向多模态模型融合研究的标准化 **12 专家双家族基准**（**`Qwen3.5-9B`** 与 **`Gemma-4-12B-IT`** 均已上线 · 覆盖 `Grounding / Chart / VQA / OCR / GUI / Embodied` 6 大领域），配套**各专家专属验证/校准数据集**（`validation_dataset/`：含 `1k/` 基座错专家对、`3k/` 随机校准池、`qwen_expert_responses_256/` 与 31,771 张共享图像）及 **25 项可复现评测基线**（18 领域 + 7 通用）。
 
@@ -359,12 +360,10 @@ python core/parameter_scope.py \
 
 ### 📄 自研算法论文
 
-<!-- TODO: ModuleFit arXiv link pending -->
-
 | 论文 / 方法 | 核心贡献 | 工具箱参数（`--baseline`） | 论文 | 状态 |
 | :--- | :--- | :--- | :--- | :--- |
 | **CalibFlow** *（含 CADS-Flow）*<br><sub>*CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging*</sub> | 结合通用锚点谱流（`λ_gen`）与两轮平滑 tanh IRLS，冻结基座载体，统一支持 LLM 与 MLLM 融合 | `calibflow`、`cads-flow` | [arXiv:2612.38977](https://arxiv.org/abs/2612.38977) · [PDF](https://arxiv.org/pdf/2612.38977) | **已发布（2026-12）** |
-| **ModuleFit** | 对线性层、注意力、FFN 与整块进行分层激活拟合，采用 FP64 求解 | `modulefit` | *论文（即将公开）* | 撰写中 |
+| **ModuleFit**<br><sub>*ModuleFit: Preserving Module Composition in Model Merge*</sub> | 对线性层、注意力、FFN 与整块进行分层激活拟合，采用 FP64 求解，并配套开源 MergeBench-VL | `modulefit` | [arXiv:2612.44671](https://arxiv.org/abs/2612.44671) · [PDF](https://arxiv.org/pdf/2612.44671) | **已发布（2026-12）** |
 
 *团队后续所有自研模型融合论文都将持续收录于此，相关算法将原生集成至 Uni-merge。*
 
@@ -649,9 +648,15 @@ python scripts/merge.py \
 }
 ```
 
-**ModuleFit** 论文在 arXiv 公开后，我们将立即补充其官方 BibTeX 条目。
-
-<!-- TODO: Add official ModuleFit BibTeX upon publication. -->
+```bibtex
+@article{peng2026modulefit,
+  title   = {{ModuleFit}: Preserving Module Composition in Model Merge},
+  author  = {Ziheng Peng and Yan Hong and Jun Lan and Huijia Zhu and Weiqiang Wang and Xiting Wang},
+  journal = {arXiv preprint arXiv:2612.44671},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2612.44671}
+}
+```
 
 ## 🙏 致谢
 
